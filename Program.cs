@@ -20,18 +20,11 @@ namespace sibenice
                 Sibenice game = new Sibenice(slovonahadani, playerChances);
                 
                 game.BreakdownWord();
-                while (true)
+                while (game.IsRunning)
                 {
-                    if(game.IsRunning == false)
-                    {
-                        break;
-                    }
-                    else
-                    {
-                        Console.WriteLine("Zadej písmeno: ");
-                        char playerGuess = char.Parse(Console.ReadLine());
-                        game.DoGuess(playerGuess);
-                    }
+                    Console.WriteLine("Zadej písmeno: ");
+                    char playerGuess = char.Parse(Console.ReadLine());
+                    game.DoGuess(playerGuess);
                 }
             }
             catch (Exception ex)
@@ -74,6 +67,7 @@ namespace sibenice
                 GuessedLetters.Add(letter);
                 UngessedLetters.Remove(letter);
                 Console.WriteLine("Uhadl jsi pismenko");
+
                 if (UngessedLetters.Count == 0)
                 {
                     IsRunning = false;
@@ -82,14 +76,32 @@ namespace sibenice
             }
             else
             {
-                Console.WriteLine("neuhadl jsi pismenko");
+                Console.WriteLine("Neuhadl jsi pismenko");
                 MinusChances();
+
                 if (MaxChances <= 0)
                 {
                     IsRunning = false;
                     Console.WriteLine("Prohrál jsi!");
                 }
             }
+
+            PrintWordState(); // vypíše _ _ _ _ _ stav
+        }
+        public void PrintWordState()
+        {
+            foreach (char c in WordToGuess)
+            {
+                if (GuessedLetters.Contains(c))
+                {
+                    Console.Write(c + " ");
+                }
+                else
+                {
+                    Console.Write("_ ");
+                }  
+            }
+            Console.WriteLine();
         }
 
     }
